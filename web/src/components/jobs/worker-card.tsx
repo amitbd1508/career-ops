@@ -65,10 +65,10 @@ function useElapsed(running: boolean, startedAt: number): number {
 // visually identical. TONE + pillTone live here (the canonical source).
 
 export const TONE = {
-  good: { bar: "bg-emerald-500/70", chip: "bg-emerald-500/15 text-emerald-800 dark:text-emerald-400", icon: "text-emerald-500" },
-  warn: { bar: "bg-amber-500/70", chip: "bg-amber-500/15 text-amber-800 dark:text-amber-400", icon: "text-amber-500" },
-  bad: { bar: "bg-red-400/70", chip: "bg-red-500/15 text-red-700 dark:text-red-400", icon: "text-red-400" },
-  muted: { bar: "bg-zinc-400/50", chip: "bg-surface-hover text-muted", icon: "text-zinc-400" },
+  good: { bar: "bg-success/70", chip: "bg-success/15 text-success-text", icon: "text-success" },
+  warn: { bar: "bg-warning/70", chip: "bg-warning/15 text-warning-text", icon: "text-warning" },
+  bad: { bar: "bg-danger-soft/70", chip: "bg-danger/15 text-danger-text", icon: "text-danger-soft" },
+  muted: { bar: "bg-idle/50", chip: "bg-surface-hover text-muted", icon: "text-idle" },
 } as const;
 
 export function pillTone(j: Job): keyof typeof TONE {
@@ -106,7 +106,7 @@ export function WorkerCard({
         {job.status === "running" ? (
           <Loader2 className="size-3 shrink-0 animate-spin text-brand-text" />
         ) : gate || job.status === "gated" ? (
-          <CirclePause className="size-3 shrink-0 text-amber-500" />
+          <CirclePause className="size-3 shrink-0 text-warning" />
         ) : job.status === "error" ? (
           <AlertTriangle className={cn("size-3 shrink-0", tone.icon)} />
         ) : (
@@ -144,12 +144,12 @@ export function WorkerCard({
         </div>
       )}
       {errorHint && (
-        <div className={cn("mt-1 text-amber-800 dark:text-amber-400", inline ? "text-xs" : "text-[10px]")}>
+        <div className={cn("mt-1 text-warning-text", inline ? "text-xs" : "text-[10px]")}>
           {errorHint.text}
         </div>
       )}
       {fencing && (
-        <div className={cn("mt-1 text-amber-800 dark:text-amber-400", inline ? "text-xs" : "text-[10px]")}>
+        <div className={cn("mt-1 text-warning-text", inline ? "text-xs" : "text-[10px]")}>
           {fencing}
         </div>
       )}

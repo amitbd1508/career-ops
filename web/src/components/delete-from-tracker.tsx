@@ -64,7 +64,7 @@ export function DeleteFromTracker({ n }: { n: string }) {
     return (
       <button
         onClick={openConfirm}
-        className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1 text-xs text-muted max-sm:min-h-[44px] transition-colors hover:border-red-400/50 hover:text-red-500"
+        className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1 text-xs text-muted max-sm:min-h-[44px] transition-colors hover:border-danger-soft/50 hover:text-danger"
       >
         <Trash2 className="size-3.5" /> Remove from tracker
       </button>
@@ -72,17 +72,17 @@ export function DeleteFromTracker({ n }: { n: string }) {
   }
 
   return (
-    <div className="rounded-lg border border-red-400/30 bg-red-500/[0.06] p-3 text-xs">
+    <div className="rounded-lg border border-danger-soft/30 bg-danger/[0.06] p-3 text-xs">
       <p className="font-medium text-foreground">Permanently remove application #{n} from your tracker?</p>
       <p className="mt-1 text-muted">
         This can’t be undone.{orphan ? ` Its report file (${orphan}) is left on disk.` : ""}
       </p>
-      {err && <p className="mt-1.5 text-red-500">{err}</p>}
+      {err && <p className="mt-1.5 text-danger">{err}</p>}
       <div className="mt-2.5 flex gap-2">
         <button
           disabled={busy}
           onClick={confirmDelete}
-          className="inline-flex items-center gap-1.5 rounded-md bg-red-500 px-2.5 py-1 font-medium max-sm:min-h-[44px] text-white transition-colors hover:bg-red-600 disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-md bg-danger px-2.5 py-1 font-medium max-sm:min-h-[44px] text-white transition-colors hover:bg-danger-strong disabled:opacity-50"
         >
           {busy ? <Loader2 className="size-3.5 animate-spin" /> : <Trash2 className="size-3.5" />} Delete
         </button>

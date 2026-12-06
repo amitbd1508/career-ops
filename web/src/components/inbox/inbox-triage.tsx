@@ -417,7 +417,7 @@ export function InboxTriage({ inbox }: { inbox: InboxJob[] }) {
 
   return (
     <div className={cn("mx-auto mt-4 max-w-3xl", shortlist.length > 0 && "pb-28 sm:pb-24")}>
-      {writeError && <p role="alert" className="mb-3 text-sm text-red-700 dark:text-red-400">{writeError}</p>}
+      {writeError && <p role="alert" className="mb-3 text-sm text-danger-text">{writeError}</p>}
       {/* Keep recovery mounted when the last Skip refreshes to an empty inbox. */}
       <div hidden={inbox.length === 0}>
       {/* batch header: fresh/filtered slice by default; "See all" lifts the cap */}
@@ -438,7 +438,7 @@ export function InboxTriage({ inbox }: { inbox: InboxJob[] }) {
             >
               {sortMode === defaultSort ? "✓ Default" : "Make default"}
             </button>
-            {defaultSaveFailed && <span role="status" className="text-red-700 dark:text-red-400">Can’t save in this browser</span>}
+            {defaultSaveFailed && <span role="status" className="text-danger-text">Can’t save in this browser</span>}
           </div>
           {hiddenCount > 0 && (
             <button type="button" onClick={() => void restoreHidden()} disabled={restoring} aria-busy={restoring} className="text-xs text-faint transition-colors hover:text-foreground disabled:opacity-50 max-sm:min-h-[44px]">
@@ -536,7 +536,7 @@ export function InboxTriage({ inbox }: { inbox: InboxJob[] }) {
           <div className="inline-flex max-w-full flex-wrap items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-2 text-sm shadow-lg">
             <div className="min-w-0 flex-1 break-words">
               <span className="text-muted" role="status">{undo.label}</span>
-              {undo.error && <p role="alert" className="text-red-700 dark:text-red-400">{undo.error}</p>}
+              {undo.error && <p role="alert" className="text-danger-text">{undo.error}</p>}
             </div>
             <button type="button" onClick={() => void handleUndo(undo)} disabled={undo.busy} aria-busy={Boolean(undo.busy)} className="inline-flex shrink-0 items-center gap-1 font-medium text-brand-text disabled:opacity-50 max-sm:min-h-[44px]">
               <Undo2 className="size-3.5" /> {undo.busy ? "Undoing…" : undo.error ? "Retry undo" : "Undo"}

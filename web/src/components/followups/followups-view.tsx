@@ -268,9 +268,9 @@ export function FollowupsView() {
         })}
       </div>
 
-      {actionError && <p className="mt-3 text-xs text-red-500">{actionError}</p>}
+      {actionError && <p className="mt-3 text-xs text-danger">{actionError}</p>}
       {data?.refreshFailed && (
-        <p role="alert" className="mt-3 text-sm text-red-700 dark:text-red-400">{FOLLOWUPS_NETWORK_ERROR}</p>
+        <p role="alert" className="mt-3 text-sm text-danger-text">{FOLLOWUPS_NETWORK_ERROR}</p>
       )}
 
       {data && !data.available && !data.refreshFailed ? (
@@ -385,7 +385,7 @@ function NarrativeCard({ meta, entries }: { meta: CadenceMetadata; entries: Cade
     <div
       className={cn(
         "mt-5 rounded-xl border border-border border-l-4 bg-surface/40 px-4 py-3 text-sm text-muted",
-        meta.overdue > 0 ? "border-l-red-500" : "border-l-amber-500",
+        meta.overdue > 0 ? "border-l-danger" : "border-l-warning",
       )}
     >
       {parts.join(" — ")}
@@ -459,7 +459,7 @@ function FollowupRow({
           {e.daysUntilNext == null ? (
             <span className="text-faint">—</span>
           ) : (
-            <span className={cn(e.daysUntilNext < 0 && "font-medium text-red-700 dark:text-red-400")} title={e.nextFollowupDate ?? undefined}>
+            <span className={cn(e.daysUntilNext < 0 && "font-medium text-danger-text")} title={e.nextFollowupDate ?? undefined}>
               {relativeDays(e.daysUntilNext)}
             </span>
           )}
@@ -536,7 +536,7 @@ function HistoryPanel({ entry: e, onRemove }: { entry: CadenceEntry; onRemove: (
                     onClick={() => onRemove(f.num!)}
                     title="Remove this logged follow-up (added by mistake?)"
                     aria-label={`Remove follow-up logged ${f.date}`}
-                    className="rounded p-0.5 text-faint opacity-0 transition group-hover/item:opacity-100 hover:text-red-500 focus-visible:opacity-100"
+                    className="rounded p-0.5 text-faint opacity-0 transition group-hover/item:opacity-100 hover:text-danger focus-visible:opacity-100"
                   >
                     <Trash2 className="size-3.5" />
                   </button>

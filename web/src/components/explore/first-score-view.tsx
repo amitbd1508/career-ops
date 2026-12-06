@@ -137,7 +137,7 @@ export function FirstScoreView() {
                 <div
                   className={cn(
                     "co-aha__grade text-5xl font-semibold",
-                    tone === "good" ? "text-emerald-500" : tone === "warn" ? "text-amber-500" : tone === "bad" ? "text-red-400" : "text-muted",
+                    tone === "good" ? "text-success" : tone === "warn" ? "text-warning" : tone === "bad" ? "text-danger-soft" : "text-muted",
                   )}
                 >
                   {score}
@@ -156,7 +156,7 @@ export function FirstScoreView() {
             <div
               className={cn(
                 "mt-4 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium",
-                legitimacyTone(legit) === "good" ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400" : "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-400",
+                legitimacyTone(legit) === "good" ? "border-success/30 bg-success/10 text-success-text" : "border-warning/30 bg-warning/10 text-warning-text",
               )}
             >
               <ShieldCheck className="size-3" /> Legitimacy: {legit}

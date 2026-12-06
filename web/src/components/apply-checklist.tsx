@@ -294,7 +294,7 @@ function AppliedButton({ trackerNum, status }: { trackerNum: string | null; stat
           </span>
         </span>
       )}
-      {error && <span className="max-w-xs text-xs text-red-500">{error}</span>}
+      {error && <span className="max-w-xs text-xs text-danger">{error}</span>}
     </span>
   );
 }
@@ -336,7 +336,7 @@ function SeedButton({ trackerNum }: { trackerNum: string | null }) {
         {busy ? "Checking…" : "Retry missing follow-up"}
       </button>
       {note && <span className="text-xs text-muted">{note}</span>}
-      {error && <span className="max-w-xs text-xs text-red-500">{error}</span>}
+      {error && <span className="max-w-xs text-xs text-danger">{error}</span>}
     </span>
   );
 }

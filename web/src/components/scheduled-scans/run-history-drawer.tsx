@@ -56,17 +56,17 @@ export function RunHistoryDrawer({
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 font-medium">
                       {isSuccess ? (
-                        <CheckCircle2 className="size-4 text-emerald-500" />
+                        <CheckCircle2 className="size-4 text-success" />
                       ) : isRunning ? (
                         <Loader2 className="size-4 animate-spin text-brand-text" />
                       ) : isQueued ? (
-                        <Clock className="size-4 text-amber-500" />
+                        <Clock className="size-4 text-warning" />
                       ) : isCancelled ? (
                         <Ban className="size-4 text-muted" />
                       ) : (
-                        <XCircle className="size-4 text-rose-500" />
+                        <XCircle className="size-4 text-error" />
                       )}
-                      <span className={cn(tone === "success" ? "text-emerald-800 dark:text-emerald-400" : tone === "failed" ? "text-rose-500" : "text-muted")}>
+                      <span className={cn(tone === "success" ? "text-success-text" : tone === "failed" ? "text-error" : "text-muted")}>
                         {isSuccess ? "Success" : isRunning ? "Running" : isQueued ? "Queued" : isCancelled ? "Cancelled" : "Failed"}
                       </span>
                       {run.engine && (

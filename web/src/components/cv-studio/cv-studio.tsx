@@ -379,9 +379,9 @@ function Segmented({ label, value, options, onChange }: { label: string; value: 
 
 function Notice({ tone, children }: { tone: "ok" | "warn" | "error"; children: React.ReactNode }) {
   const styles = {
-    ok: "border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300",
-    warn: "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300",
-    error: "border-red-500/40 bg-red-500/10 text-red-800 dark:text-red-300",
+    ok: "border-success/40 bg-success/10 text-success-text-emphasis",
+    warn: "border-warning/40 bg-warning/10 text-warning-text-emphasis",
+    error: "border-danger/40 bg-danger/10 text-danger-text-emphasis",
   }[tone];
   return <div role={tone === "error" ? "alert" : "status"} className={cn("mt-4 rounded-xl border px-4 py-2.5 text-sm", styles)}>{children}</div>;
 }

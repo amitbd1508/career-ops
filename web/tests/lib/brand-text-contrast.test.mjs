@@ -5,7 +5,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SRC = fileURLToPath(new URL("../../src/", import.meta.url));
-const GLOBALS = path.join(SRC, "app/globals.css");
+// Color tokens moved from globals.css to tokens.css.
+const GLOBALS = path.join(SRC, "app/tokens.css");
 
 const RAW_BRAND_FILL_AS_TEXT = /(?<![\w-])text-brand(?![\w-])/;
 const RAW_BRAND_TEXT_CSS = /(?<![\w-])color:\s*var\(--color-brand\)/;
@@ -31,7 +32,7 @@ async function rawBrandTextUses() {
 
 function rootTokens(css) {
   const block = css.match(/:root\s*\{([^}]*)\}/)?.[1];
-  assert.ok(block, "globals.css must define a :root block");
+  assert.ok(block, "tokens.css must define a :root block");
   return Object.fromEntries([...block.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, k, v]) => [k, v.trim()]));
 }
 

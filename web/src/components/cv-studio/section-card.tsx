@@ -97,7 +97,7 @@ function ItemBlock({ item, section, siblings, first, last, ...common }: Common &
         <ul className="mt-1 space-y-1.5">
           {rows.map((b, k) =>
             "index" in b ? (
-              <li key={b.id} data-bullet={b.id} className="flex items-start gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-3 py-2 text-sm">
+              <li key={b.id} data-bullet={b.id} className="flex items-start gap-2 rounded-lg border border-success/30 bg-success/5 px-3 py-2 text-sm">
                 <span className="flex-1 text-foreground">{b.text}</span>
                 {movable && <MoveButtons parent={item.id} id={b.id} siblings={rowIds} first={k === 0} last={k === rows.length - 1} dispatch={dispatch} label="added-back bullet" />}
                 <button className={iconButton} aria-label="Remove the added-back bullet" onClick={() => dispatch({ type: "unrestore", item: item.id, index: b.index })}>
@@ -185,7 +185,7 @@ function BulletRow({ n, bullet, parent, siblings, first, last, movable, edits, h
       )}
       <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
         {bullet.change === "new" && shown.source === "tailored" && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] text-amber-800 dark:text-amber-300" title="No matching bullet in cv.md. Make sure it is true before you send it.">
+          <span className="inline-flex items-center gap-1 rounded-full bg-warning/10 px-2 py-0.5 text-[11px] text-warning-text-emphasis" title="No matching bullet in cv.md. Make sure it is true before you send it.">
             <TriangleAlert className="size-3" /> Not in your base CV
           </span>
         )}
@@ -281,13 +281,13 @@ function RewritePanel({ n, bullet, current, onUse }: { n: string; bullet: Studio
         ))}
       </div>
       {proposal.kind === "running" && <p className="mt-2 text-xs text-muted">Your AI CLI is drafting a rewrite. This uses tokens and can take a minute.</p>}
-      {proposal.kind === "failed" && <p role="alert" className="mt-2 text-xs text-red-700 dark:text-red-300">{proposal.error}</p>}
+      {proposal.kind === "failed" && <p role="alert" className="mt-2 text-xs text-danger-text-emphasis">{proposal.error}</p>}
       {proposal.kind === "ready" && (
         <div className="mt-2 rounded-md border border-border bg-background p-2 text-sm">
           <p className="leading-relaxed text-foreground" aria-label="Suggested rewrite">
             <Diff before={current} after={proposal.text} />
           </p>
-          {proposal.warning && <p role="status" className="mt-1.5 text-xs text-amber-800 dark:text-amber-300">{proposal.warning}. It could read or change files while drafting this.</p>}
+          {proposal.warning && <p role="status" className="mt-1.5 text-xs text-warning-text-emphasis">{proposal.warning}. It could read or change files while drafting this.</p>}
           <div className="mt-1.5 flex gap-2">
             <button onClick={() => onUse(proposal.text, proposal.keywords)} className="rounded-full bg-brand px-3 py-0.5 text-xs font-medium text-brand-foreground">Accept</button>
             <button onClick={() => setProposal({ kind: "idle" })} className="rounded-full px-3 py-0.5 text-xs text-muted hover:text-foreground">Reject</button>
@@ -305,9 +305,9 @@ function Diff({ before, after }: { before: string; after: string }) {
         part.op === "same" ? (
           <span key={k}>{part.text}</span>
         ) : part.op === "del" ? (
-          <del key={k} className="rounded bg-red-500/10 text-red-700 decoration-red-400/70 dark:text-red-300">{part.text}</del>
+          <del key={k} className="rounded bg-danger/10 text-danger-text-emphasis decoration-danger-soft/70">{part.text}</del>
         ) : (
-          <ins key={k} className="rounded bg-emerald-500/15 text-emerald-800 no-underline dark:text-emerald-300">{part.text}</ins>
+          <ins key={k} className="rounded bg-success/15 text-success-text-emphasis no-underline">{part.text}</ins>
         ),
       )}
     </>

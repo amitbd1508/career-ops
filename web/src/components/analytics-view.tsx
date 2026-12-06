@@ -27,7 +27,7 @@ type StatsMetrics = {
   payHistogram: { label: string; count: number; pct: number }[];
 };
 
-const BAR_TONES = ["bg-brand", "bg-sky-400", "bg-emerald-400", "bg-yellow-300", "bg-orange-300", "bg-pink-400"];
+const BAR_TONES = ["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4", "bg-chart-5", "bg-chart-6"];
 
 export function AnalyticsShell({ total, view, children }: {
   total: number;
@@ -45,7 +45,7 @@ export function AnalyticsShell({ total, view, children }: {
           </p>
         </div>
         <div className="flex items-center gap-2 text-xs text-faint">
-          <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+          <span className="size-1.5 rounded-full bg-success-soft" aria-hidden="true" />
           <span className="tabular-nums">{total}</span> tracked evaluation{total === 1 ? "" : "s"}
         </div>
       </header>
@@ -98,7 +98,7 @@ export function ProgressPanel({ metrics }: { metrics: ProgressMetrics }) {
           <div className="mt-5 space-y-3.5">
             {metrics.funnel.map((stage, index) => {
               const bar = funnelBarModel(stage, metrics.tracked);
-              return <BarRow key={stage.label} label={stage.label} count={bar.count} widthPct={bar.widthPct} tone={index === metrics.funnel.length - 1 ? "bg-brand" : "bg-sky-400"} />;
+              return <BarRow key={stage.label} label={stage.label} count={bar.count} widthPct={bar.widthPct} tone={index === metrics.funnel.length - 1 ? "bg-brand" : "bg-info-soft"} />;
             })}
           </div>
         </Panel>
@@ -125,7 +125,7 @@ export function ProgressPanel({ metrics }: { metrics: ProgressMetrics }) {
           {metrics.weeklyActivity.length ? (
             <div className="mt-5 space-y-3">
               {metrics.weeklyActivity.map((week) => {
-                return <BarRow key={week.week} label={week.week} count={week.count} widthPct={(week.count / maxWeeklyActivity) * 100} tone="bg-sky-400" />;
+                return <BarRow key={week.week} label={week.week} count={week.count} widthPct={(week.count / maxWeeklyActivity) * 100} tone="bg-info-soft" />;
               })}
             </div>
           ) : <EmptyData label="No dated activity yet" detail="Weekly activity will appear once evaluations have valid dates." />}

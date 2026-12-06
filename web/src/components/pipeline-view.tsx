@@ -804,8 +804,8 @@ export function PipelineView({
             Save view
           </button>
         )}
-        {viewError && <span role="alert" className="text-xs text-red-500">{viewError}</span>}
-        {removalWarning && <span role="alert" className="text-xs text-red-500">{removalWarning}</span>}
+        {viewError && <span role="alert" className="text-xs text-danger">{viewError}</span>}
+        {removalWarning && <span role="alert" className="text-xs text-danger">{removalWarning}</span>}
       </div>
 
       {/* tabs */}
@@ -922,13 +922,13 @@ export function PipelineView({
       )}
 
       {visibleTab !== "INBOX" && bulkError && (
-        <p role="alert" className="mt-2 text-xs text-red-500">{bulkError}</p>
+        <p role="alert" className="mt-2 text-xs text-danger">{bulkError}</p>
       )}
 
       {visibleTab !== "INBOX" && offscreenFailures.length > 0 && (
         <div className="mt-3 space-y-1">
           {offscreenFailures.map((failure) => (
-            <p key={failure.key} role="alert" className="text-xs text-red-500">
+            <p key={failure.key} role="alert" className="text-xs text-danger">
               Application #{failure.n} was not saved. {failure.error}
             </p>
           ))}
@@ -954,7 +954,7 @@ export function PipelineView({
           ) : (
             <>
               {inboxFitError && (
-                <p role="alert" className="mt-2 whitespace-pre-wrap text-xs text-red-500">{inboxFitError}</p>
+                <p role="alert" className="mt-2 whitespace-pre-wrap text-xs text-danger">{inboxFitError}</p>
               )}
               <InboxTriage inbox={inbox} />
               {inbox.length === 0 && <InboxEmpty tracked={visibleApplications.length} />}

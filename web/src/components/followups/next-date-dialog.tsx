@@ -111,14 +111,14 @@ export function NextDateDialog({
           <p className="text-xs leading-relaxed text-faint">
             Overrides the computed schedule until you log a follow-up, which resumes the normal cadence.
           </p>
-          {error && <p className="text-xs text-red-500">{error}</p>}
+          {error && <p className="text-xs text-danger">{error}</p>}
           <div className="flex items-center justify-end gap-2 pt-1">
             {entry.nextOverride && (
               <button
                 type="button"
                 disabled={busy !== null}
                 onClick={() => void call("DELETE", { appNum: entry.num }, "clear")}
-                className="mr-auto inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-xs font-medium text-muted transition-colors hover:text-red-500 disabled:pointer-events-none disabled:opacity-60"
+                className="mr-auto inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-xs font-medium text-muted transition-colors hover:text-danger disabled:pointer-events-none disabled:opacity-60"
                 title={`Currently pinned to ${entry.nextOverride}`}
               >
                 {busy === "clear" ? <Loader2 className="size-3.5 animate-spin" /> : <PinOff className="size-3.5" />} Clear pin

@@ -60,7 +60,7 @@ export function MarkPdfReadyButton({
           disabled={busy || settled || saved}
           className={
             settled
-              ? `${PILL} border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400`
+              ? `${PILL} border-success/40 bg-success/10 text-success-text`
               : `${PILL} border-border text-muted hover:border-brand/40 hover:text-brand-text`
           }
         >
@@ -71,7 +71,7 @@ export function MarkPdfReadyButton({
       {markedWithoutFile && (
         <span className="text-xs text-muted">Generate the tailored CV for this report. Marking the tracker again does not add that file.</span>
       )}
-      {error && <span className="text-xs text-red-500">{error}</span>}
+      {error && <span className="text-xs text-danger">{error}</span>}
     </span>
   );
 }

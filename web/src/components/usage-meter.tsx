@@ -27,9 +27,9 @@ function fmt(n: number): string {
   return `${n}`;
 }
 function tone(pct: number): string {
-  if (pct >= 85) return "bg-red-400";
-  if (pct >= 60) return "bg-amber-400";
-  return "bg-emerald-400";
+  if (pct >= 85) return "bg-danger-soft";
+  if (pct >= 60) return "bg-warning-soft";
+  return "bg-success-soft";
 }
 
 export function UsageMeter() {

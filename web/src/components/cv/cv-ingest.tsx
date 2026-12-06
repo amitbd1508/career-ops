@@ -332,7 +332,7 @@ export function CvIngest({ onSaved, onSavingChange, variant = "onboarding" }: { 
           </div>
         </div>
         {phase === "error" && (
-          <p role="alert" className="flex flex-wrap items-center gap-1.5 text-[13px] text-amber-800 dark:text-amber-400">
+          <p role="alert" className="flex flex-wrap items-center gap-1.5 text-[13px] text-warning-text">
             <AlertTriangle className="size-3.5 shrink-0" /> {err}
             {showConfigLink && <Link href="/config" className="font-medium underline">Connect your AI CLI</Link>}
             {showConfigLink && <span>Drop a .md or .txt file to continue without a CLI.</span>}
@@ -375,7 +375,7 @@ export function CvIngest({ onSaved, onSavingChange, variant = "onboarding" }: { 
         <style>{STYLE}</style>
         {waitingForBase && baseFailed ? (
           <div className="space-y-3">
-            <p className="flex items-center gap-1.5 text-[13px] text-amber-800 dark:text-amber-400">
+            <p className="flex items-center gap-1.5 text-[13px] text-warning-text">
               <AlertTriangle className="size-3.5 shrink-0" /> The current CV could not be read. Load it again before review.
             </p>
             <button
@@ -411,7 +411,7 @@ export function CvIngest({ onSaved, onSavingChange, variant = "onboarding" }: { 
           <span
             className={cn(
               "ml-auto inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium",
-              readiness.scoreable ? "bg-emerald-500/10 text-emerald-800 dark:text-emerald-400" : "bg-amber-500/10 text-amber-800 dark:text-amber-400",
+              readiness.scoreable ? "bg-success/10 text-success-text" : "bg-warning/10 text-warning-text",
             )}
           >
             {readiness.scoreable ? <Check className="size-3" /> : <AlertTriangle className="size-3" />}
@@ -419,10 +419,10 @@ export function CvIngest({ onSaved, onSavingChange, variant = "onboarding" }: { 
           </span>
         )}
       </div>
-      {readiness?.hint && <p className="mb-2 text-[12px] text-amber-800 dark:text-amber-400">{readiness.hint}</p>}
+      {readiness?.hint && <p className="mb-2 text-[12px] text-warning-text">{readiness.hint}</p>}
       {saveErr && (
         <div className="mb-2 space-y-2">
-          <p role="alert" className="flex items-center gap-1.5 text-[12px] text-red-500">
+          <p role="alert" className="flex items-center gap-1.5 text-[12px] text-danger">
             <AlertTriangle className="size-3.5 shrink-0" /> {saveErr}
           </p>
           {(conflict || !baseReady) && (

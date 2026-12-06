@@ -264,7 +264,7 @@ function StatusEditor({ n, current, inline = false, applicationLabel, onSaved, h
           {savedLabel(saved)}
         </span>
       )}
-      {errorShown && <span id={`${id}-error`} role="alert" className="basis-full whitespace-normal text-xs text-red-700 dark:text-red-400">{errorShown}</span>}
+      {errorShown && <span id={`${id}-error`} role="alert" className="basis-full whitespace-normal text-xs text-danger-text">{errorShown}</span>}
     </span>
   );
 }

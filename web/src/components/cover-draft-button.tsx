@@ -56,7 +56,7 @@ export function CoverDraftButton({ n, company }: { n: string; company: string })
         <span className="inline-flex items-center gap-1">
           <Link
             href={`/jobs/${job.id}${jobQuery}`}
-            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-500/15 dark:text-emerald-400 max-sm:min-h-[44px]"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-success/40 bg-success/10 px-3 py-1 text-xs font-medium text-success-text transition-colors hover:bg-success/15 max-sm:min-h-[44px]"
           >
             <FileText className="size-3.5" /> View cover letter draft
           </Link>
@@ -84,7 +84,7 @@ export function CoverDraftButton({ n, company }: { n: string; company: string })
           href={`/jobs/${state.failure.jobId}${jobQuery}`}
           role="alert"
           title="Open the run log"
-          className="inline-flex max-w-md items-start gap-1 text-xs text-red-700 hover:underline dark:text-red-400"
+          className="inline-flex max-w-md items-start gap-1 text-xs text-danger-text hover:underline"
         >
           <TriangleAlert className="mt-0.5 size-3.5 shrink-0" />
           <span>Cover letter not drafted. {state.failure.reason}</span>

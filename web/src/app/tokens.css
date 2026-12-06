@@ -1,0 +1,161 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   career-ops design tokens — the one place the web app's colors are defined.
+
+   Components never name a raw palette color (no `text-emerald-800`, no hex).
+   They use the semantic utilities these tokens generate (`bg-surface`,
+   `text-muted`, `text-success-text`, `border-warning/40`, `fill-chart-3`, …).
+
+   Three tiers:
+   1. Mode-invariant (@theme): brand, status hues and chart colors. The same
+      value in light and dark; use them for fills, borders, dots and tints
+      (`bg-success/10`), where the background does the theme work.
+   2. Theme-aware (@theme inline → runtime vars): surfaces, text and status
+      TEXT colors. Their values swap under `.dark` below, so one class covers
+      both themes and no component needs a `dark:` color variant.
+   3. Runtime vars (:root / .dark): the light and dark values themselves.
+
+   Status hues keep the exact Tailwind palette values the app used before
+   (noted beside each), so moving to tokens changed no rendered color.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* Brand burnt-orange #dd7627 (mode-invariant), inherited from career-ops-docs. */
+@theme {
+  --color-brand: hsl(26 73% 51%);
+  --color-brand-200: hsl(33 100% 60%); /* hover / lighter */
+  /* Near-black on the brand orange: 5.2:1 on brand, 8.3:1 on brand-200 hover
+     (white was 3.14:1, an AA fail in BOTH themes since the button is the same).
+     The brand orange itself is untouched — only what sits on top of it. */
+  --color-brand-foreground: hsl(24 30% 12%);
+  --color-brand-soft: hsl(26 73% 51% / 0.12);
+  --color-brand-secondary: #fc7744;
+
+  /* Status hues — fills, borders, dots, tints. */
+  --color-success: oklch(69.6% 0.17 162.48); /* emerald-500 */
+  --color-success-soft: oklch(76.5% 0.177 163.223); /* emerald-400 */
+  --color-warning: oklch(76.9% 0.188 70.08); /* amber-500 */
+  --color-warning-soft: oklch(82.8% 0.189 84.429); /* amber-400 */
+  --color-warning-strong: oklch(66.6% 0.179 58.318); /* amber-600, hover */
+  --color-danger: oklch(63.7% 0.237 25.331); /* red-500 */
+  --color-danger-soft: oklch(70.4% 0.191 22.216); /* red-400 */
+  --color-danger-strong: oklch(57.7% 0.245 27.325); /* red-600 */
+  --color-danger-deep: oklch(50.5% 0.213 27.518); /* red-700, hover on danger-strong */
+  --color-info: oklch(68.5% 0.169 237.323); /* sky-500 */
+  --color-info-soft: oklch(74.6% 0.16 232.661); /* sky-400 */
+  --color-error: oklch(64.5% 0.246 16.439); /* rose-500: failed scheduled runs, form errors */
+  --color-highlight: oklch(71.8% 0.202 349.761); /* pink-400: Speculative status */
+  --color-idle: oklch(70.5% 0.015 286.067); /* zinc-400: skipped / inactive */
+  --color-idle-strong: oklch(55.2% 0.016 285.938); /* zinc-500: Evaluated */
+  --color-idle-deep: oklch(44.2% 0.017 285.786); /* zinc-600: Discarded */
+
+  /* Categorical chart series, in order. */
+  --color-chart-1: var(--color-brand);
+  --color-chart-2: var(--color-info-soft);
+  --color-chart-3: var(--color-success-soft);
+  --color-chart-4: oklch(90.5% 0.182 98.111); /* yellow-300 */
+  --color-chart-5: oklch(83.7% 0.128 66.29); /* orange-300 */
+  --color-chart-6: var(--color-highlight);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+}
+
+/* Semantic surfaces reference runtime vars so they swap with the theme class. */
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-foreground: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-landing: var(--landing); /* editorial olive (light) / cream (dark) — docs landing-foreground */
+  /* Brand as SMALL TEXT: the raw orange only passes AA in dark (4.95); in light
+     it's 2.6-3.1 on cream/white. brand-text darkens it for light and keeps the
+     raw brand in dark. Every text color (text-*, CSS color) uses brand-text;
+     brand stays for fills, borders, rings and gradients. */
+  --color-brand-text: var(--brand-text);
+
+  /* Status TEXT: a dark shade on light surfaces, a light shade on dark ones.
+     `-emphasis` is the brighter dark-mode variant for text on a tinted chip. */
+  --color-success-text: var(--success-text);
+  --color-success-text-emphasis: var(--success-text-emphasis);
+  --color-warning-text: var(--warning-text);
+  --color-warning-text-emphasis: var(--warning-text-emphasis);
+  --color-danger-text: var(--danger-text);
+  --color-danger-text-emphasis: var(--danger-text-emphasis);
+  --color-info-text: var(--info-text);
+  --color-error-text: var(--error-text);
+  --color-idle-fill: var(--idle-fill); /* chart nodes for inactive stages */
+}
+
+:root {
+  --bg: #f7f6f3; /* warm off-white (docs stone tone); keep THEME_COLORS.light in lib/theme.mjs in sync */
+  --surface: #ffffff;
+  --surface-hover: #efeeea;
+  --border: hsl(40 9% 86%);
+  --fg: hsl(30 10% 11%); /* warm near-black, high legibility */
+  --muted: hsl(35 9% 34%); /* darker than before for readable body text */
+  --faint: hsl(35 7% 42%); /* AA: ~4.6:1 on #fff (was 50% ≈ 3.9:1, failed small text) */
+  --landing: #59592a; /* olive editorial headline */
+  --brand-text: hsl(26 80% 36%); /* darkened brand for small text: 5.5 white / 5.1 cream / 4.7 surface-hover */
+  --dot: 40 8% 42% / 0.09;
+  --pre-bg: #f2f1ed;
+
+  --success-text: oklch(43.2% 0.095 166.913); /* emerald-800 */
+  --success-text-emphasis: oklch(43.2% 0.095 166.913); /* emerald-800 */
+  --warning-text: oklch(47.3% 0.137 46.201); /* amber-800 */
+  --warning-text-emphasis: oklch(47.3% 0.137 46.201); /* amber-800 */
+  --danger-text: oklch(50.5% 0.213 27.518); /* red-700 */
+  --danger-text-emphasis: oklch(50.5% 0.213 27.518); /* red-700 */
+  --info-text: oklch(50% 0.134 242.749); /* sky-700 */
+  --error-text: oklch(51.4% 0.222 16.935); /* rose-700 (was rose-600, which failed AA on the page and its chip) */
+  --idle-fill: oklch(70.5% 0.015 286.067); /* zinc-400 */
+
+  /* CostBadge tones (globals.css .co-cost) */
+  --cost-free-fg: hsl(162 91% 24%);
+  --cost-free-bg: hsl(160 64% 46% / .12);
+  --cost-free-border: hsl(160 64% 46% / .28);
+  --cost-spend-fg: hsl(35 9% 34%);
+  --cost-spend-bg: hsl(35 8% 46% / .12);
+  --cost-spend-border: hsl(35 8% 46% / .26);
+
+  color-scheme: light;
+}
+
+/* Dark is a screen theme: print always takes the light values. */
+@media screen {
+  .dark {
+    --bg: #0a0a0a; /* keep THEME_COLORS.dark in lib/theme.mjs in sync */
+    --surface: #161616;
+    --surface-hover: #232323;
+    --border: #262626;
+    --fg: #fafafa;
+    --muted: #a1a1aa;
+    --faint: #8b8b95; /* AA: ~4.6:1 on #161616 (was #71717a ≈ 3.7:1, failed small text) */
+    --landing: #e4e2d0; /* cream editorial headline */
+    --brand-text: hsl(26 73% 51%); /* raw brand already passes in dark (≥4.95 on bg/surface) */
+    --dot: 240 5% 65% / 0.10;
+    --pre-bg: #111111;
+
+    --success-text: oklch(76.5% 0.177 163.223); /* emerald-400 */
+    --success-text-emphasis: oklch(84.5% 0.143 164.978); /* emerald-300 */
+    --warning-text: oklch(82.8% 0.189 84.429); /* amber-400 */
+    --warning-text-emphasis: oklch(87.9% 0.169 91.605); /* amber-300 */
+    --danger-text: oklch(70.4% 0.191 22.216); /* red-400 */
+    --danger-text-emphasis: oklch(80.8% 0.114 19.571); /* red-300 */
+    --info-text: oklch(74.6% 0.16 232.661); /* sky-400 */
+    --error-text: oklch(71.2% 0.194 13.428); /* rose-400 */
+    --idle-fill: oklch(55.2% 0.016 285.938); /* zinc-500 */
+
+    --cost-free-fg: hsl(158 64% 60%);
+    --cost-free-bg: hsl(158 64% 52% / .13);
+    --cost-free-border: hsl(158 64% 52% / .26);
+    --cost-spend-fg: hsl(35 8% 70%);
+    --cost-spend-bg: hsl(35 6% 60% / .12);
+    --cost-spend-border: hsl(35 6% 60% / .24);
+
+    color-scheme: dark;
+  }
+}

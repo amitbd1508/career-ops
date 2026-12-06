@@ -66,7 +66,7 @@ export function FollowupStatusSelect({
         disabled={busy}
         className={cn(
           "max-w-32 rounded-md border border-border bg-surface px-1.5 py-1 text-xs font-semibold text-muted outline-none transition-colors focus:border-brand/50 focus-visible:ring-2 focus-visible:ring-brand/40 disabled:opacity-60",
-          error && "border-red-500/60",
+          error && "border-danger/60",
         )}
       >
         {!CANONICAL_STATES.some((state) => state.toLowerCase() === status.toLowerCase()) && <option value={status}>{status}</option>}
@@ -80,7 +80,7 @@ export function FollowupStatusSelect({
         {busy && <><Loader2 aria-hidden="true" className="size-3.5 animate-spin text-faint" /><span className="sr-only">Saving status</span></>}
         {saved && <><Check aria-hidden="true" className="size-3.5 text-brand-text" /><span className="sr-only">Status saved</span></>}
       </span>
-      {error && <span role="alert" className="basis-full text-xs text-red-400">{error}</span>}
+      {error && <span role="alert" className="basis-full text-xs text-danger-soft">{error}</span>}
     </span>
   );
 }

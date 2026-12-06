@@ -1,29 +1,31 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { listTree } from "../../../lib/walk-tree.mjs";
 
+// Status colors are design tokens (src/app/tokens.css): components use
+// `text-success-text`, `bg-warning/10`, … and never a raw palette class.
+// These tests read the token values straight from tokens.css.
 const WEB = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SRC = join(WEB, "src");
-const GLOBALS = readFileSync(join(SRC, "app", "globals.css"), "utf8");
+const TOKENS = readFileSync(join(SRC, "app", "tokens.css"), "utf8");
 
-function loadTheme() {
-  try {
-    return readFileSync(createRequire(import.meta.url).resolve("tailwindcss/theme.css"), "utf8");
-  } catch (err) {
-    if (err?.code === "MODULE_NOT_FOUND") return null;
-    throw err;
-  }
-}
+// Text token -> the mode-invariant hue its chips are tinted with.
+const STATUS_TEXT = {
+  "success-text": "success",
+  "success-text-emphasis": "success",
+  "warning-text": "warning",
+  "warning-text-emphasis": "warning",
+  "danger-text": "danger",
+  "danger-text-emphasis": "danger",
+  "info-text": "info",
+  "error-text": "error",
+};
 
-const THEME = loadTheme();
-const needsTheme = THEME ? false : "tailwindcss is not installed";
-
-const FAMILIES = ["emerald", "amber", "red"];
-const UNPREFIXED_TONE_TEXT_CLASS = /(?<![\w:/-])text-(emerald|amber|red)-(\d{3})(?:\/(\d+))?(?![\w-])/g;
+const RAW_PALETTE_CLASS =
+  /(?<![\w-])(?:[a-z-]+:)*(?:text|bg|border(?:-[lrtbxy])?|ring|fill|stroke|decoration|outline|divide|from|via|to|accent|caret)-(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone)-\d{2,3}(?![\w-])/g;
 
 function oklchToSrgb(L, C, h) {
   const a = C * Math.cos((h * Math.PI) / 180);
@@ -42,18 +44,31 @@ function oklchToSrgb(L, C, h) {
   });
 }
 
-function tone(family, shade) {
-  const m = THEME.match(new RegExp(`--color-${family}-${shade}:\\s*oklch\\(([\\d.]+)%\\s+([\\d.]+)\\s+([\\d.]+)\\)`));
-  assert.ok(m, `tailwind theme has no ${family}-${shade}`);
-  return oklchToSrgb(Number(m[1]) / 100, Number(m[2]), Number(m[3]));
+function block(selector) {
+  // `.dark` sits inside `@media screen` so print stays on the light palette.
+  const m = TOKENS.match(new RegExp(`^\\s*${selector.replace(".", "\\.")} \\{([^}]*)\\}`, "m"));
+  assert.ok(m, `tokens.css has a ${selector} block`);
+  return m[1];
 }
 
-function themeColor(selector, name) {
-  // `.dark` sits inside `@media screen` so print stays on the light palette.
-  const block = GLOBALS.match(new RegExp(`^\\s*${selector.replace(".", "\\.")} \\{([^}]*)\\}`, "m"));
-  const m = block?.[1].match(new RegExp(`--${name}:\\s*#([0-9a-f]{6})`, "i"));
-  assert.ok(m, `globals.css declares a hex --${name} under ${selector}`);
-  return [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16) / 255);
+function parseColor(value, where) {
+  const hex = value.match(/^#([0-9a-f]{6})$/i);
+  if (hex) return [0, 2, 4].map((i) => parseInt(hex[1].slice(i, i + 2), 16) / 255);
+  const ok = value.match(/^oklch\(([\d.]+)%\s+([\d.]+)\s+([\d.]+)\)$/);
+  assert.ok(ok, `${where} is a hex or oklch() color, got ${value}`);
+  return oklchToSrgb(Number(ok[1]) / 100, Number(ok[2]), Number(ok[3]));
+}
+
+function runtimeVar(selector, name) {
+  const m = block(selector).match(new RegExp(`--${name}:\\s*([^;]+);`));
+  assert.ok(m, `tokens.css declares --${name} under ${selector}`);
+  return parseColor(m[1].trim(), `--${name} (${selector})`);
+}
+
+function hue(name) {
+  const m = TOKENS.match(new RegExp(`--color-${name}:\\s*([^;]+);`));
+  assert.ok(m, `tokens.css declares --color-${name}`);
+  return parseColor(m[1].trim(), `--color-${name}`);
 }
 
 const over = (fg, alpha, bg) => fg.map((c, i) => c * alpha + bg[i] * (1 - alpha));
@@ -68,52 +83,45 @@ function contrast(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-function sourceUses() {
-  const uses = [];
+test("components use status tokens, not raw Tailwind palette classes", () => {
+  const raw = [];
   for (const file of listTree(SRC, { match: /\.(tsx?|jsx?|mjs)$/ })) {
     readFileSync(file, "utf8").split("\n").forEach((text, i) => {
-      for (const [cls, family, shade, pct] of text.matchAll(UNPREFIXED_TONE_TEXT_CLASS)) {
-        if (Number(shade) < 600) continue;
-        uses.push({
-          where: `${relative(WEB, file)}:${i + 1}`,
-          cls,
-          family,
-          shade,
-          alpha: pct ? Number(pct) / 100 : 1,
-          darkPartner: text.includes(`dark:text-${family}-`),
-        });
-      }
+      for (const [cls] of text.matchAll(RAW_PALETTE_CLASS)) raw.push(`${relative(WEB, file)}:${i + 1} ${cls}`);
     });
   }
-  return uses;
-}
-
-test("the source scan finds the status tone classes it is meant to check", () => {
-  const families = new Set(sourceUses().map((u) => u.family));
-  assert.deepEqual([...families].sort(), [...FAMILIES].sort());
+  assert.deepEqual(raw, [], "add or reuse a token in src/app/tokens.css instead");
 });
 
-test("light-mode status text reaches 4.5:1 on the page and on its own tinted chip", { skip: needsTheme }, () => {
-  const bg = themeColor(":root", "bg");
+test("every status text token is wired into the Tailwind theme", () => {
+  for (const name of Object.keys(STATUS_TEXT)) {
+    assert.match(TOKENS, new RegExp(`--color-${name}:\\s*var\\(--${name}\\)`), `--color-${name} -> var(--${name})`);
+  }
+});
+
+test("light-mode status text reaches 4.5:1 on the page and on its own tinted chip", () => {
+  const bg = runtimeVar(":root", "bg");
   const failures = [];
-  for (const u of sourceUses()) {
-    const tint = tone(u.family, 500);
-    const surfaces = { page: bg, "tint/15": over(tint, 0.15, bg), "tint/10": over(tint, 0.1, bg) };
-    for (const [name, surface] of Object.entries(surfaces)) {
-      const ratio = contrast(over(tone(u.family, u.shade), u.alpha, surface), surface);
-      if (ratio < 4.5) failures.push(`${u.where} ${u.cls} on ${name}: ${ratio.toFixed(2)}`);
+  for (const [name, tint] of Object.entries(STATUS_TEXT)) {
+    const fg = runtimeVar(":root", name);
+    const surfaces = { page: bg, "tint/15": over(hue(tint), 0.15, bg), "tint/10": over(hue(tint), 0.1, bg) };
+    for (const [where, surface] of Object.entries(surfaces)) {
+      const ratio = contrast(fg, surface);
+      if (ratio < 4.5) failures.push(`${name} on ${where}: ${ratio.toFixed(2)}`);
     }
   }
   assert.deepEqual(failures, []);
 });
 
-test("status text without a dark: partner stays readable on the dark page and surface", { skip: needsTheme }, () => {
-  const surfaces = { page: themeColor(".dark", "bg"), surface: themeColor(".dark", "surface") };
+test("dark-mode status text reaches 4.5:1 on the dark page, surface and tinted chip", () => {
+  const bg = runtimeVar(".dark", "bg");
   const failures = [];
-  for (const u of sourceUses().filter((u) => !u.darkPartner)) {
-    for (const [name, surface] of Object.entries(surfaces)) {
-      const ratio = contrast(over(tone(u.family, u.shade), u.alpha, surface), surface);
-      if (ratio < 4.5) failures.push(`${u.where} ${u.cls} on dark ${name}: ${ratio.toFixed(2)}`);
+  for (const [name, tint] of Object.entries(STATUS_TEXT)) {
+    const fg = runtimeVar(".dark", name);
+    const surfaces = { page: bg, surface: runtimeVar(".dark", "surface"), "tint/15": over(hue(tint), 0.15, bg) };
+    for (const [where, surface] of Object.entries(surfaces)) {
+      const ratio = contrast(fg, surface);
+      if (ratio < 4.5) failures.push(`${name} on dark ${where}: ${ratio.toFixed(2)}`);
     }
   }
   assert.deepEqual(failures, []);

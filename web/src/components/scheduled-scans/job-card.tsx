@@ -119,7 +119,7 @@ export function JobCard({
                     setMenuOpen(false);
                     onDelete(job.id);
                   }}
-                  className="flex w-full items-center gap-2 px-3 py-2 text-xs font-medium text-rose-500 transition-colors hover:bg-rose-500/10"
+                  className="flex w-full items-center gap-2 px-3 py-2 text-xs font-medium text-error transition-colors hover:bg-error/10"
                 >
                   <Trash2 className="size-3.5" /> Delete Scan
                 </button>
@@ -133,7 +133,7 @@ export function JobCard({
           <span
             className={cn(
               "inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-medium",
-              isFull ? "border-brand/30 bg-brand-soft/60 text-brand-text" : "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
+              isFull ? "border-brand/30 bg-brand-soft/60 text-brand-text" : "border-success/30 bg-success/10 text-success-text"
             )}
           >
             {isFull ? <Globe className="size-3" /> : <Zap className="size-3" />}
@@ -144,11 +144,11 @@ export function JobCard({
             className={cn(
               "inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-medium",
               isActive
-                ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
+                ? "border-success/25 bg-success/10 text-success-text-emphasis"
                 : "border-border bg-surface-hover text-muted"
             )}
           >
-            <span className={cn("size-1.5 rounded-full", isActive ? "bg-emerald-500" : "bg-zinc-400")} />
+            <span className={cn("size-1.5 rounded-full", isActive ? "bg-success" : "bg-idle")} />
             {job.status}
           </span>
         </div>
@@ -168,12 +168,12 @@ export function JobCard({
         {/* Last Run & Status Message */}
         <div className="text-[12px]">
           {job.lastError ? (
-            <p className="flex items-start gap-1.5 text-rose-500">
+            <p className="flex items-start gap-1.5 text-error">
               <AlertCircle className="mt-0.5 size-3 shrink-0" />
               <span className="truncate">Last error: {job.lastError}</span>
             </p>
           ) : job.lastRunAt ? (
-            <p className="flex items-center gap-1.5 text-emerald-800 dark:text-emerald-400">
+            <p className="flex items-center gap-1.5 text-success-text">
               <CheckCircle2 className="size-3.5 shrink-0" />
               Last run {new Date(job.lastRunAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} ·{" "}
               {job.rolesFoundCount || 0} roles found
@@ -202,7 +202,7 @@ export function JobCard({
           onClick={() => onToggleStatus(job.id, job.status)}
           className={cn(
             "inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-2 text-xs font-medium transition-colors max-sm:min-h-[44px]",
-            isActive ? "bg-surface-hover text-foreground hover:bg-brand-soft hover:text-brand-text" : "bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
+            isActive ? "bg-surface-hover text-foreground hover:bg-brand-soft hover:text-brand-text" : "bg-success/10 text-success-text"
           )}
         >
           {isActive ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}

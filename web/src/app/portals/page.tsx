@@ -37,7 +37,7 @@ export default function PortalsPage() {
         Backed by <code className="text-muted">portals.yml</code> — edit it directly or ask the assistant.
       </p>
       {error && (
-        <p role="alert" className="mt-4 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-600 dark:text-rose-400">
+        <p role="alert" className="mt-4 rounded-xl border border-error/40 bg-error/10 p-3 text-sm text-error-text">
           Could not read <code>portals.yml</code>: {error}
         </p>
       )}

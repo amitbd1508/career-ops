@@ -28,7 +28,7 @@ export function CvPdfFileActions({ viewHref, className }: { viewHref: string; cl
         Show in Finder
       </button>
       {error ? (
-        <span role="alert" className="text-xs text-red-700 dark:text-red-400">
+        <span role="alert" className="text-xs text-danger-text">
           {error}
         </span>
       ) : null}
