@@ -137,7 +137,7 @@ export function ExplorerView({
       </header>
 
       {!rootExists && (
-        <div className="mb-5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-300">
+        <div className="mb-5 rounded-lg border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning-text-emphasis">
           Your career-ops home isn’t set up yet — discovery needs a checkout with a profile to seed from.
         </div>
       )}
@@ -193,10 +193,10 @@ export function ExplorerView({
           )}
 
           {isResults && firstRun && !employerOutcome && (
-            <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3">
-              <Sparkles className="mt-0.5 size-4 shrink-0 text-emerald-500" />
+            <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-success/30 bg-success/10 px-4 py-3">
+              <Sparkles className="mt-0.5 size-4 shrink-0 text-success" />
               <p className="text-[13px] leading-relaxed text-foreground">
-                These are live roles that match your CV. <span className="text-emerald-800 dark:text-emerald-400">Nothing here cost you a token.</span> Pick the one you&apos;re most curious about — Evaluate it and I&apos;ll tell you exactly how you score, and why.
+                These are live roles that match your CV. <span className="text-success-text">Nothing here cost you a token.</span> Pick the one you&apos;re most curious about — Evaluate it and I&apos;ll tell you exactly how you score, and why.
               </p>
             </div>
           )}
@@ -276,7 +276,7 @@ function DiscoverBar({ canDiscover, onDiscover, label, filters }: { canDiscover:
       </button>
       {filters.preset !== CHINA_PRESET && <ScheduleJobAction filters={filters} />}
       <span className="inline-flex items-center gap-1.5 text-[12px] text-muted">
-        <span className="size-1.5 rounded-full bg-emerald-500" />
+        <span className="size-1.5 rounded-full bg-success" />
         Evaluating a role later costs tokens. Discovering never does.
       </span>
     </div>
@@ -286,7 +286,7 @@ function DiscoverBar({ canDiscover, onDiscover, label, filters }: { canDiscover:
 function EmptyState({ tone, title, body, note, onRerun, rerunLabel }: { tone: "good" | "loose"; title: string; body: string; note?: string; onRerun: () => void; rerunLabel: string }) {
   return (
     <div className="rounded-2xl border border-border bg-surface/30 px-6 py-12 text-center">
-      <div className={cn("mx-auto grid size-12 place-items-center rounded-full", tone === "good" ? "bg-emerald-500/12 text-emerald-500" : "bg-brand-soft text-brand-text")}>
+      <div className={cn("mx-auto grid size-12 place-items-center rounded-full", tone === "good" ? "bg-success/12 text-success" : "bg-brand-soft text-brand-text")}>
         <Sparkles className="size-6" />
       </div>
       <h2 className={`${instrumentSerif.className} mt-4 text-2xl text-foreground`}>{title}</h2>
@@ -331,8 +331,8 @@ function DegradedCard({
     body = `The scan searched ${companiesScanned.toLocaleString()} companies, but one or more sources didn’t respond — so this is a partial result, not “all caught up”. A retry usually clears it.`;
   }
   return (
-    <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-5 text-center">
-      <AlertTriangle className="mx-auto size-6 text-amber-500" />
+    <div className="rounded-xl border border-warning/30 bg-warning/10 p-5 text-center">
+      <AlertTriangle className="mx-auto size-6 text-warning" />
       <p className="mt-2 text-sm font-medium text-foreground">{title}</p>
       <p className="mx-auto mt-1 max-w-md text-[13px] text-muted">{body}</p>
       <button onClick={onRetry} className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-brand-soft px-3 py-1.5 text-sm font-medium text-brand-text">
@@ -346,7 +346,7 @@ function CappedBanner({ companiesScanned, companiesAvailable, onRefine }: { comp
   // Results ARE present, but the scan was capped — tell the user there's more, so a
   // partial list never reads as "everything there is".
   return (
-    <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl border border-amber-500/25 bg-amber-500/[0.07] px-4 py-2.5 text-[13px]">
+    <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl border border-warning/25 bg-warning/[0.07] px-4 py-2.5 text-[13px]">
       <span className="text-foreground">
         Showing a capped slice — searched {companiesScanned.toLocaleString()}
         {companiesAvailable > companiesScanned ? ` of ${companiesAvailable.toLocaleString()}` : ""} companies.
@@ -389,8 +389,8 @@ function FailedCard({ msg, scannerMissing, onRetry }: { msg: string; scannerMiss
     );
   }
   return (
-    <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-5 text-center">
-      <AlertTriangle className="mx-auto size-6 text-amber-500" />
+    <div className="rounded-xl border border-warning/30 bg-warning/10 p-5 text-center">
+      <AlertTriangle className="mx-auto size-6 text-warning" />
       <p className="mt-2 text-sm font-medium text-foreground">Couldn’t finish the search.</p>
       <p className="mt-1 text-[13px] text-muted">{msg}</p>
       <button onClick={onRetry} className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-brand-soft px-3 py-1.5 text-sm font-medium text-brand-text">

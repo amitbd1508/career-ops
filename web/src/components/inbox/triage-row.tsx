@@ -106,7 +106,7 @@ export function TriageRow({
       {/* EVALUADA state (right-aligned, visually distinct from raw rows) */}
       {scored?.needsReview ? (
         <div className="flex shrink-0 items-center gap-1">
-          <Link href={`/jobs/${scored.jobId}`} className="flex items-center gap-1.5 text-xs text-amber-800 dark:text-amber-400">
+          <Link href={`/jobs/${scored.jobId}`} className="flex items-center gap-1.5 text-xs text-warning-text">
             <CirclePause className="size-3.5" /> Needs review
           </Link>
           <button

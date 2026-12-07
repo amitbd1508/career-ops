@@ -140,7 +140,7 @@ export function CadenceSettings() {
         </p>
         {loadError ? (
           <div className="mt-3 text-sm text-muted">
-            <p className="text-red-500">
+            <p className="text-danger">
               Couldn&apos;t read your current cadence settings — not showing defaults, to avoid overwriting real values in{" "}
               <span className="font-mono">config/profile.yml</span>.
             </p>
@@ -200,12 +200,12 @@ export function CadenceSettings() {
                     "disabled:pointer-events-none disabled:opacity-60",
                   )}
                 >
-                  {saving ? <Loader2 className="size-3.5 animate-spin" /> : saved ? <Check className="size-3.5 text-emerald-400" /> : null}
+                  {saving ? <Loader2 className="size-3.5 animate-spin" /> : saved ? <Check className="size-3.5 text-success-soft" /> : null}
                   {saved ? "Saved" : "Save cadence"}
                 </button>
               </>
             )}
-            {error && <p role="alert" className="mt-3 text-xs text-red-500">{error}</p>}
+            {error && <p role="alert" className="mt-3 text-xs text-danger">{error}</p>}
           </>
         )}
       </div>

@@ -38,16 +38,16 @@ export function ScoreLevers({ report }: { report: string }) {
           title={copy.holdingTitle}
           hint={copy.holdingHint}
           items={holding.map((l) => ({ text: l.text, tag: "blocker" }))}
-          dot="bg-red-500"
+          dot="bg-danger"
         />
         <ItemList
           title={copy.closeTitle}
           hint={copy.closeHint}
           items={close.map((lever) => plain(lever.text))}
-          dot="bg-amber-500"
+          dot="bg-warning"
         />
-        <ItemList title={copy.strengthsTitle} hint={copy.strengthsHint} items={strengths.map(plain)} dot="bg-emerald-500" />
-        <ItemList title={copy.verifyTitle} hint={copy.verifyHint} items={verify.map(plain)} dot="bg-sky-500" />
+        <ItemList title={copy.strengthsTitle} hint={copy.strengthsHint} items={strengths.map(plain)} dot="bg-success" />
+        <ItemList title={copy.verifyTitle} hint={copy.verifyHint} items={verify.map(plain)} dot="bg-info" />
       </div>
     </section>
   );

@@ -2,20 +2,20 @@ import { buildPipelineSankey, layoutSankey } from "@/lib/pipeline-sankey.mjs";
 import { cn } from "@/lib/cn";
 
 const TONE_NODE: Record<string, string> = {
-  success: "fill-emerald-500",
-  danger: "fill-red-400",
-  info: "fill-sky-500",
-  warn: "fill-amber-400",
-  muted: "fill-zinc-400 dark:fill-zinc-500",
+  success: "fill-success",
+  danger: "fill-danger-soft",
+  info: "fill-info",
+  warn: "fill-warning-soft",
+  muted: "fill-idle-fill",
   neutral: "fill-brand",
 };
 
 const TONE_LINK: Record<string, string> = {
-  success: "fill-emerald-500/30",
-  danger: "fill-red-400/30",
-  info: "fill-sky-500/30",
-  warn: "fill-amber-400/30",
-  muted: "fill-zinc-400/30",
+  success: "fill-success/30",
+  danger: "fill-danger-soft/30",
+  info: "fill-info/30",
+  warn: "fill-warning-soft/30",
+  muted: "fill-idle/30",
   neutral: "fill-brand/30",
 };
 

@@ -91,7 +91,7 @@ export function ResultsList({ offers }: { offers: EnrichedOffer[] }) {
               ? "found by AI on the open web · unverified until you evaluate"
               : employer ? "From selected employer sites · check the original JD · 0 tokens spent" : `${companiesScanned > 0 ? `${companiesScanned.toLocaleString()} companies scanned · ` : ""}0 tokens spent${partial ? " · some boards were unreachable (normal for public directories)" : ""}`}
           </p>
-          {!isAi && error && <p className="text-[12px] text-amber-800 dark:text-amber-300">{error}</p>}
+          {!isAi && error && <p className="text-[12px] text-warning-text-emphasis">{error}</p>}
         </div>
 
         <div className="ml-auto flex flex-wrap items-center gap-2">

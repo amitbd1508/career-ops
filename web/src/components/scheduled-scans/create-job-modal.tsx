@@ -73,7 +73,7 @@ export function CreateJobModal({
         </div>
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-5">
-          {error && <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-500">{error}</div>}
+          {error && <div className="rounded-xl border border-error/40 bg-error/10 p-3 text-xs text-error">{error}</div>}
 
           {/* ─── Name + Engine + Cadence ─── */}
           <div>

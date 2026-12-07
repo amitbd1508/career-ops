@@ -58,11 +58,11 @@ export function ApplyView() {
           </button>
         </div>
         {a.blockedAts ? (
-          <div className="mt-4 max-w-2xl rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3.5">
+          <div className="mt-4 max-w-2xl rounded-xl border border-warning/40 bg-warning/10 px-4 py-3.5">
             <div className="flex items-start gap-2.5">
-              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-500" />
+              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" />
               <div className="min-w-0">
-                <p className="text-sm text-amber-800 dark:text-amber-300">{a.blockedAts.message}</p>
+                <p className="text-sm text-warning-text-emphasis">{a.blockedAts.message}</p>
                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                   {a.blockedAts.postingUrl ? (
                     <a href={a.blockedAts.postingUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-brand-text hover:underline">
@@ -79,11 +79,11 @@ export function ApplyView() {
             </div>
           </div>
         ) : a.error ? (
-          <div className="mt-4 max-w-2xl rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3.5">
+          <div className="mt-4 max-w-2xl rounded-xl border border-warning/40 bg-warning/10 px-4 py-3.5">
             <div className="flex items-start gap-2.5">
-              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-500" />
+              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" />
               <div className="min-w-0">
-                <p className="text-sm text-amber-800 dark:text-amber-300">{a.error}</p>
+                <p className="text-sm text-warning-text-emphasis">{a.error}</p>
                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                   {a.url && /^https?:\/\//.test(a.url) && (
                     <a href={a.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-brand-text hover:underline">
@@ -144,7 +144,7 @@ export function ApplyView() {
       {driving && <DrivePanel steps={a.driveSteps} />}
 
       {a.error && (
-        <p className="co-rise mb-3 flex items-start gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-800 backdrop-blur-sm dark:text-amber-400">
+        <p className="co-rise mb-3 flex items-start gap-1.5 rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-warning-text backdrop-blur-sm">
           <AlertTriangle className="mt-0.5 size-4 shrink-0" /> {a.error}
         </p>
       )}
@@ -189,7 +189,7 @@ export function ApplyView() {
               <div className="max-h-52 overflow-y-auto border-t border-border px-3 py-2">
                 <ol className="space-y-0.5 font-mono text-[11px] leading-relaxed text-muted">
                   {a.prefillLog.map((l, i) => (
-                    <li key={i} className={l.startsWith("✗") ? "text-amber-800 dark:text-amber-400" : ""}>
+                    <li key={i} className={l.startsWith("✗") ? "text-warning-text" : ""}>
                       {l}
                     </li>
                   ))}
@@ -236,7 +236,7 @@ export function ApplyView() {
               <MousePointerClick className="size-4" /> Let the AI fill it
             </button>
             <p className="inline-flex items-center gap-1.5 text-xs text-muted">
-              <ShieldCheck className="size-3.5 text-emerald-500" /> Never submits — you click Submit yourself.
+              <ShieldCheck className="size-3.5 text-success" /> Never submits — you click Submit yourself.
             </p>
           </div>
 
@@ -255,17 +255,17 @@ export function ApplyView() {
                     ) : (
                       <div className="flex h-24 w-36 items-center justify-center rounded-md border border-dashed border-border text-faint">…</div>
                     )}
-                    <figcaption className={cn("mt-1 w-36 truncate text-[10px]", s.ok ? "text-faint" : "text-amber-500")}>{s.label || "field"}</figcaption>
+                    <figcaption className={cn("mt-1 w-36 truncate text-[10px]", s.ok ? "text-faint" : "text-warning")}>{s.label || "field"}</figcaption>
                   </figure>
                 ))}
               </div>
             </div>
           )}
           {prefilled && (
-            <div className="co-rise mt-4 flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm backdrop-blur-sm">
-              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-500" />
+            <div className="co-rise mt-4 flex items-start gap-2.5 rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm backdrop-blur-sm">
+              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success" />
               <div>
-                <span className="font-medium text-emerald-800 dark:text-emerald-400">The real form is now in front, pre-filled.</span>{" "}
+                <span className="font-medium text-success-text">The real form is now in front, pre-filled.</span>{" "}
                 <span className="text-muted">Review it and click Submit yourself — career-ops never submits for you.</span>
               </div>
             </div>
@@ -352,13 +352,13 @@ function ApplyExitBar() {
 
   if (confirming) {
     return (
-      <div className="co-rise mt-8 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 backdrop-blur-sm">
+      <div className="co-rise mt-8 rounded-xl border border-warning/40 bg-warning/10 p-4 backdrop-blur-sm">
         <p className="text-sm font-medium text-foreground">Leave this application?</p>
         <p className="mt-1 text-xs text-muted">Your drafted answers live only on this page. Going back discards them and closes the form.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <button
             onClick={leave}
-            className="inline-flex items-center gap-1.5 rounded-md bg-amber-500 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-amber-600 max-sm:min-h-[44px]"
+            className="inline-flex items-center gap-1.5 rounded-md bg-warning px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-warning-strong max-sm:min-h-[44px]"
           >
             <ArrowLeft className="size-3.5" /> Leave and discard
           </button>
@@ -388,7 +388,7 @@ function ApplyExitBar() {
             onClick={markApplied}
             disabled={!appliedGate.enabled || marking}
             title={appliedGate.hint}
-            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-800 transition-colors hover:bg-emerald-500/20 disabled:opacity-50 dark:text-emerald-400 max-sm:min-h-[44px]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-success/40 bg-success/10 px-4 py-2 text-sm font-medium text-success-text transition-colors hover:bg-success/20 disabled:opacity-50 max-sm:min-h-[44px]"
           >
             {marking ? <Loader2 className="size-4 animate-spin" /> : <ClipboardCheck className="size-4" />}
             {marking ? "Updating your tracker…" : "Mark applied"}
@@ -396,7 +396,7 @@ function ApplyExitBar() {
         )}
         {a.n && <span className="text-xs text-muted">{appliedGate.hint}</span>}
       </div>
-      {error && <p className="mt-2 text-xs text-red-500">{error}</p>}
+      {error && <p className="mt-2 text-xs text-danger">{error}</p>}
     </div>
   );
 }
@@ -435,11 +435,11 @@ function DrivePanel({ steps, filling }: { steps: DriveStep[]; filling?: boolean 
                   field had a consumer at all. */}
               {s.note &&
                 (s.refusal === "submit-control" ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 text-emerald-800 dark:text-emerald-400">
+                  <span className="inline-flex shrink-0 items-center gap-1 text-success-text">
                     <ShieldCheck className="size-3" /> {s.note}
                   </span>
                 ) : (
-                  <span className="shrink-0 text-amber-500">· {s.note}</span>
+                  <span className="shrink-0 text-warning">· {s.note}</span>
                 ))}
             </li>
           ))}
@@ -457,14 +457,14 @@ function ApplyIssues({ issues }: { issues: ApplyIssue[] }) {
   return (
     <div className="mb-4 space-y-2">
       {warns.length > 0 && (
-        <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 backdrop-blur-sm">
-          <div className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-amber-800 dark:text-amber-400">
+        <div className="rounded-xl border border-warning/40 bg-warning/10 px-4 py-3 backdrop-blur-sm">
+          <div className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-warning-text">
             <AlertTriangle className="size-4" /> A few things to check
           </div>
-          <ul className="space-y-1 text-xs text-amber-800/90 dark:text-amber-300/90">
+          <ul className="space-y-1 text-xs text-warning-text-emphasis/90">
             {warns.map((i, k) => (
               <li key={k} className="flex gap-1.5">
-                <span className="mt-px text-amber-500">•</span> {i.message}
+                <span className="mt-px text-warning">•</span> {i.message}
               </li>
             ))}
           </ul>
@@ -572,7 +572,7 @@ function FileNotice({ label, cvAttached }: { label: string; cvAttached: boolean 
   const notice = resumeFieldNotice({ label, cvAttached });
   if (notice.claim) {
     return (
-      <div className="flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-800 dark:text-emerald-400">
+      <div className="flex items-center gap-2 rounded-lg border border-success/40 bg-success/10 px-3 py-2 text-sm text-success-text">
         <FileCheck2 className="size-4 shrink-0" /> {notice.text}
       </div>
     );
@@ -633,7 +633,7 @@ function FieldRow({
 
   const base = cn(
     "w-full rounded-lg border bg-surface/60 px-3 py-2 text-sm outline-none transition focus:border-brand/60 focus:ring-2 focus:ring-brand/20",
-    needs ? "border-amber-500/50" : "border-border",
+    needs ? "border-warning/50" : "border-border",
   );
   // While the planner is drafting, an empty answer shimmers like it's being
   // written; it flashes into the real value the instant the draft lands.
@@ -647,9 +647,9 @@ function FieldRow({
           <label htmlFor={controlId} className={f.label ? undefined : "text-faint"}>{labelText}</label>
         )}
         {f.required && <Asterisk aria-hidden="true" className="size-3 text-brand-text" />}
-        {needs && <span id={confirmationId} className="ml-1 rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-400">you confirm</span>}
+        {needs && <span id={confirmationId} className="ml-1 rounded bg-warning/15 px-1.5 py-0.5 text-[10px] font-semibold text-warning-text">you confirm</span>}
       </div>
-      {reason && <p id={reasonId} className="mb-1.5 text-xs text-amber-800 dark:text-amber-400">{reason}</p>}
+      {reason && <p id={reasonId} className="mb-1.5 text-xs text-warning-text">{reason}</p>}
       {writing ? (
         <div className={cn("co-skel", f.type === "textarea" ? "h-[68px]" : "h-9")} />
       ) : f.type === "textarea" ? (

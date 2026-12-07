@@ -138,13 +138,13 @@ export function BetaBanner() {
               <pre className="max-h-52 overflow-auto whitespace-pre-wrap border-t border-border px-3 py-2 font-mono text-[11px] leading-relaxed text-muted">{issueBody(diag, desc)}</pre>
             </details>
             {similar.length > 0 && (
-              <div className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2">
-                <p className="text-xs font-medium text-amber-800 dark:text-amber-400">Already reported? A 👍 on an existing issue beats a duplicate:</p>
+              <div className="mt-3 rounded-lg border border-warning/30 bg-warning/10 px-3 py-2">
+                <p className="text-xs font-medium text-warning-text">Already reported? A 👍 on an existing issue beats a duplicate:</p>
                 <ul className="mt-1.5 space-y-1">
                   {similar.map((s) => (
                     <li key={s.number}>
                       <a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-foreground underline-offset-2 transition-colors hover:text-brand-text hover:underline">
-                        <ThumbsUp className="size-3 shrink-0 text-amber-800 dark:text-amber-400" />
+                        <ThumbsUp className="size-3 shrink-0 text-warning-text" />
                         <span className="font-mono">#{s.number}</span> {s.title.slice(0, 60)}
                       </a>
                     </li>
@@ -153,7 +153,7 @@ export function BetaBanner() {
               </div>
             )}
             <p className="mt-2 flex items-start gap-1.5 text-[11px] text-faint">
-              <ShieldCheck className="mt-px size-3.5 shrink-0 text-emerald-500" /> Opens a GitHub issue you confirm — nothing is sent until you click. NEVER includes your CV, profile, application answers, or job URLs.
+              <ShieldCheck className="mt-px size-3.5 shrink-0 text-success" /> Opens a GitHub issue you confirm — nothing is sent until you click. NEVER includes your CV, profile, application answers, or job URLs.
             </p>
             <div className="mt-4 flex justify-end gap-2">
               <button onClick={() => setOpen(false)} className="rounded-full px-4 py-2 text-sm text-muted transition-colors hover:text-foreground">

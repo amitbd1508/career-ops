@@ -42,11 +42,11 @@ export default function JobPage({ params }: { params: Promise<{ id: string }> })
             {job.status === "running" ? (
               <><Loader2 className="size-3 animate-spin text-brand-text" /> working</>
             ) : gate || job.status === "gated" ? (
-              <><CirclePause className="size-3 text-amber-500" /> needs review</>
+              <><CirclePause className="size-3 text-warning" /> needs review</>
             ) : job.status === "done" ? (
-              <><Check className="size-3 text-emerald-500" /> done</>
+              <><Check className="size-3 text-success" /> done</>
             ) : (
-              <><X className="size-3 text-red-400" /> error</>
+              <><X className="size-3 text-danger-soft" /> error</>
             )}
           </p>
           <h1 className="mt-2 font-display text-2xl tracking-tight text-landing">{job.title}</h1>
@@ -61,7 +61,7 @@ export default function JobPage({ params }: { params: Promise<{ id: string }> })
       </section>
 
       {gate && (
-        <section aria-label="Evaluation needs review" className="mt-5 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5">
+        <section aria-label="Evaluation needs review" className="mt-5 rounded-2xl border border-warning/30 bg-warning/5 p-5">
           <h2 className="font-medium text-foreground">{gate.confirmationRequired ? "Review your conditions before continuing" : "Evaluation stopped by your conditions"}</h2>
           <p className="mt-2 text-sm text-muted">{gate.message}</p>
           <p className="mt-2 text-sm text-muted">

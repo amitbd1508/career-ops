@@ -233,7 +233,7 @@ export function OutputViewer() {
           </form>
         </div>
       )}
-      {loaded && progError && <p role="alert" className="text-xs text-red-500">{progError}</p>}
+      {loaded && progError && <p role="alert" className="text-xs text-danger">{progError}</p>}
       </div>}
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded border border-border">
         <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-1.5 text-xs text-muted">

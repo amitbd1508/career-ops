@@ -8,9 +8,9 @@ import { pillTone } from "@/components/jobs/worker-pills";
 import { cn } from "@/lib/cn";
 
 const TONE_CHIP = {
-  good: "bg-emerald-500/15 text-emerald-800 dark:text-emerald-400",
-  warn: "bg-amber-500/15 text-amber-800 dark:text-amber-400",
-  bad: "bg-red-500/15 text-red-700 dark:text-red-400",
+  good: "bg-success/15 text-success-text",
+  warn: "bg-warning/15 text-warning-text",
+  bad: "bg-danger/15 text-danger-text",
   muted: "bg-surface-hover text-muted",
 } as const;
 
@@ -58,11 +58,11 @@ export default function JobsHistory() {
                   {j.status === "running" ? (
                     <Loader2 className="size-4 shrink-0 animate-spin text-brand-text" />
                   ) : gate || j.status === "gated" ? (
-                    <CirclePause className="size-4 shrink-0 text-amber-500" />
+                    <CirclePause className="size-4 shrink-0 text-warning" />
                   ) : j.status === "error" ? (
-                    <AlertTriangle className="size-4 shrink-0 text-red-400" />
+                    <AlertTriangle className="size-4 shrink-0 text-danger-soft" />
                   ) : (
-                    <Check className="size-4 shrink-0 text-emerald-500" />
+                    <Check className="size-4 shrink-0 text-success" />
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-sm font-medium">{j.title}</div>

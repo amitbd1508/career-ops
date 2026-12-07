@@ -143,7 +143,7 @@ export function TemplatesSection({ kind = "cv" }: { kind?: "cv" | "cover" }) {
       </p>
 
       {loadError === "replace" ? (
-        <p role="alert" className="mt-3 text-sm text-red-500">
+        <p role="alert" className="mt-3 text-sm text-danger">
           Could not load the templates.{" "}
           <button type="button" className="underline" onClick={() => load(false)}>
             Retry
@@ -243,7 +243,7 @@ export function TemplatesSection({ kind = "cv" }: { kind?: "cv" | "cover" }) {
         </ul>
       )}
       {loadError === "alongside" && (
-        <p role="alert" className="mt-3 text-sm text-red-500">
+        <p role="alert" className="mt-3 text-sm text-danger">
           Could not refresh the templates; the list above may be out of date.{" "}
           <button type="button" className="underline" onClick={() => load(true)}>
             Retry
@@ -251,7 +251,7 @@ export function TemplatesSection({ kind = "cv" }: { kind?: "cv" | "cover" }) {
         </p>
       )}
       {error && (
-        <p role="alert" className="mt-3 text-sm text-red-500">
+        <p role="alert" className="mt-3 text-sm text-danger">
           {error}
         </p>
       )}
@@ -311,7 +311,7 @@ function Thumb({ kind, name, title }: { kind: "cv" | "cover"; name: string; titl
       className="relative overflow-hidden rounded-md bg-white shadow-sm"
       style={{ width: THUMB_WIDTH, height: (PAGE_HEIGHT * THUMB_WIDTH) / PAGE_WIDTH }}
     >
-      {failed && <p className="p-3 text-xs text-neutral-500">Preview unavailable.</p>}
+      {failed && <p className="p-3 text-xs text-faint">Preview unavailable.</p>}
       {html !== null && (
         <iframe
           title={title}

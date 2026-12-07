@@ -63,7 +63,7 @@ export function FontSettings() {
       <h2 className="font-display text-xl tracking-tight text-landing">Appearance</h2>
       <p className="mt-1 text-sm text-muted">Fonts, text size and page width. Saved in your career-ops data folder (config/ui-appearance.json), so they follow you across browsers.</p>
       {status === "error" && (
-        <p role="alert" className="mt-3 rounded-md border border-red-500/40 p-3 text-sm text-red-500">
+        <p role="alert" className="mt-3 rounded-md border border-danger/40 p-3 text-sm text-danger">
           {message} Changes are switched off so the file is not overwritten.
         </p>
       )}
@@ -133,7 +133,7 @@ export function FontSettings() {
         <button className={btn} onClick={() => updateAppearance(() => DEFAULTS)}>Reset everything to defaults</button>
       </div>
       </fieldset>
-      {(msg || (status === "ready" && message)) && <p role="alert" className="mt-2 text-xs text-red-500">{msg || message}</p>}
+      {(msg || (status === "ready" && message)) && <p role="alert" className="mt-2 text-xs text-danger">{msg || message}</p>}
     </div>
   );
 }
